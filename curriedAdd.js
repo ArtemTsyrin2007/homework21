@@ -15,14 +15,18 @@
 */
 
 function curriedAdd(a) {
-  // code
+  return function addFirst(b) {
+    return function addSecond(c) {
+      return a + b + c;
+    };
+  };
 }
-
+s;
 // Приклад використання
-// const addFirst = curriedAdd(1)
-// const addSecond = addFirst(2)
-// const result = addSecond(3) // Повинно повернути 6
-// console.log('Result:', result)
+const addFirst = curriedAdd(1);
+const addSecond = addFirst(2);
+const result = addSecond(3); // Повинно повернути 6
+console.log("Result:", result);
 
 /*
  ? Ось як працює цей код:
@@ -31,4 +35,4 @@ function curriedAdd(a) {
  При третьому виклику остання функція приймає третій аргумент c і повертає суму a + b + c.
 */
 
-export { curriedAdd }
+export { curriedAdd };
